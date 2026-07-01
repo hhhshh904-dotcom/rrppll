@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111316" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="随机相册" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>随机相册播放器</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">PRIVATE PLAYER</p>
+          <h1>随机相册</h1>
+        </div>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="打开设置" title="设置">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <div class="stage-empty" id="emptyState">
+          <strong>还没有图片</strong>
+          <span>先添加几张照片</span>
+        </div>
+        <img id="currentImage" class="stage-image" alt="随机播放中的图片" />
+        <div class="stage-shade"></div>
+        <div class="stage-meta">
+          <span id="counterText">0 张图片</span>
+          <span id="bgmText">未选择 BGM</span>
+        </div>
+      </section>
+
+      <section class="transport" aria-label="播放器控制">
+        <button class="control-button" id="previousButton" type="button" aria-label="上一张" title="上一张">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button class="control-button primary" id="playButton" type="button" aria-label="开始播放" title="播放/暂停">
+          <span id="playIcon" aria-hidden="true">▶</span>
+        </button>
+        <button class="control-button" id="nextButton" type="button" aria-label="随机下一张" title="随机下一张">
+          <span aria-hidden="true">↻</span>
+        </button>
+        <button class="control-button" id="muteButton" type="button" aria-label="静音或取消静音" title="静音">
+          <span id="muteIcon" aria-hidden="true">♪</span>
+        </button>
+      </section>
+
+      <section class="action-strip" aria-label="素材管理">
+        <label class="file-action">
+          <input id="imageInput" type="file" accept="image/*" multiple />
+          <span>添加图片</span>
+        </label>
+        <label class="file-action secondary">
+          <input id="bgmInput" type="file" accept="audio/*,video/*" />
+          <span>选择 BGM</span>
+        </label>
+      </section>
+
+      <section class="library-panel" aria-label="图片库">
+        <div class="panel-title">
+          <h2>图片库</h2>
+          <button class="text-button" id="shuffleButton" type="button">随机换一张</button>
+        </div>
+        <div class="thumb-grid" id="thumbGrid"></div>
+      </section>
+    </main>
+
+    <aside class="settings-drawer" id="settingsDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <form class="drawer-panel" id="settingsForm">
+        <div class="drawer-heading">
+          <h2>设置</h2>
+          <button class="icon-button light" id="closeSettingsButton" type="button" aria-label="关闭设置" title="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <label class="range-field">
+          <span>换图间隔</span>
+          <strong><span id="intervalLabel">5</span> 秒</strong>
+          <input id="intervalInput" type="range" min="2" max="30" step="1" value="5" />
+        </label>
+
+        <label class="toggle-row">
+          <span>随机播放时避开上一张</span>
+          <input id="avoidRepeatInput" type="checkbox" checked />
+        </label>
+
+        <label class="toggle-row">
+          <span>BGM 循环播放</span>
+          <input id="loopBgmInput" type="checkbox" checked />
+        </label>
+
+        <div class="drawer-actions">
+          <button class="danger-button" id="removeBgmButton" type="button">移除 BGM</button>
+          <button class="solid-button" type="submit">保存</button>
+        </div>
+      </form>
+    </aside>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <video id="videoPlayer" preload="metadata" playsinline></video>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

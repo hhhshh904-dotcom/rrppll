@@ -1,0 +1,18 @@
+{
+  "name": "随机相册播放器",
+  "short_name": "随机相册",
+  "description": "在手机上添加图片和 BGM，随机播放相册。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#111316",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
